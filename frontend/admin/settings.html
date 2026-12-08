@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Library Settings">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Library Branch Settings</h2>
+            <p class="page-subtitle" id="settings-library-name">Loading branch configuration...</p>
+          </div>
+        </div>
+        <section class="card" style="max-width: 640px;">
+          <form id="library-settings-form">
+            <div class="form-group">
+              <label class="flex items-center gap-1" style="font-weight: 600;">
+                <input type="checkbox" name="autoApproveStudents">
+                <span>Automatically approve new student registrations</span>
+              </label>
+              <span class="text-secondary" style="font-size: 0.82rem;">
+                When disabled, newly registered students remain pending until manually approved.
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="flex items-center gap-1" style="font-weight: 600;">
+                <input type="checkbox" name="requireActiveMembershipForAttendance">
+                <span>Require active membership for QR attendance</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="flex items-center gap-1" style="font-weight: 600;">
+                <input type="checkbox" name="allowSelfCheckout">
+                <span>Allow student self check-out via QR scan</span>
+              </label>
+            </div>
+
+            <div class="grid-2" style="gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="opening-time">Opening Time</label>
+                <input class="form-control" id="opening-time" name="openingTime" type="time">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="closing-time">Closing Time</label>
+                <input class="form-control" id="closing-time" name="closingTime" type="time">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Library Settings</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-settings.js"></script>
+</body>
+</html>

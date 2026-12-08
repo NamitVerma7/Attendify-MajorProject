@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="To-Do List">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Personal Study Tasks</h2>
+            <p class="page-subtitle">Your tasks are private and visible only to you.</p>
+          </div>
+          <select class="form-control" id="todo-status-filter" style="width: 170px;">
+            <option value="">All Tasks</option>
+            <option value="false">Pending</option>
+            <option value="true">Completed</option>
+          </select>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div><span class="kpi-label">Total Tasks</span><div class="kpi-value" id="todo-kpi-total">0</div></div>
+            <div class="kpi-icon"><i data-lucide="list-todo"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><span class="kpi-label">Completed</span><div class="kpi-value" id="todo-kpi-completed">0</div></div>
+            <div class="kpi-icon"><i data-lucide="check-square"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><span class="kpi-label">Pending</span><div class="kpi-value" id="todo-kpi-pending">0</div></div>
+            <div class="kpi-icon"><i data-lucide="clock"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><span class="kpi-label">Completion</span><div class="kpi-value" id="todo-kpi-percent">0%</div></div>
+            <div class="kpi-icon"><i data-lucide="percent"></i></div>
+          </div>
+        </section>
+
+        <section class="grid-2" style="grid-template-columns: 0.9fr 1.1fr;">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Add Task</h3></div>
+            <form id="create-todo-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="todo-title">Task Title</label>
+                <input class="form-control" id="todo-title" name="title" type="text" placeholder="Complete OS Chapter 4 notes" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="todo-desc">Notes (Optional)</label>
+                <textarea class="form-control" id="todo-desc" name="description" rows="2"></textarea>
+              </div>
+              <div class="grid-2" style="gap: 0.75rem;">
+                <div class="form-group">
+                  <label class="form-label" for="todo-priority">Priority</label>
+                  <select class="form-control" id="todo-priority" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="todo-due">Deadline</label>
+                  <input class="form-control" id="todo-due" name="dueDate" type="date">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+          </div>
+
+          <div>
+            <div id="todo-list-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="edit-todo-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Edit Task</h3>
+      <form id="edit-todo-form" class="mt-2">
+        <input type="hidden" name="todoId">
+        <div class="form-group">
+          <label class="form-label" for="edit-todo-title">Title</label>
+          <input class="form-control" id="edit-todo-title" name="title" type="text" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-todo-desc">Notes</label>
+          <textarea class="form-control" id="edit-todo-desc" name="description" rows="2"></textarea>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="edit-todo-priority">Priority</label>
+            <select class="form-control" id="edit-todo-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-todo-due">Deadline</label>
+            <input class="form-control" id="edit-todo-due" name="dueDate" type="date">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="edit-todo-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-todo.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memberships — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Memberships">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Membership Plans &amp; Subscriptions</h2>
+            <p class="page-subtitle">Create plans and assign active memberships required for QR attendance.</p>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-outline btn-sm" id="open-plan-modal-btn">
+              <i data-lucide="plus"></i>
+              <span>New Plan</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="open-assign-modal-btn">
+              <i data-lucide="user-check"></i>
+              <span>Assign Plan</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Membership Plans</h3>
+            </div>
+            <div id="plans-container"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Student Memberships</h3>
+            </div>
+            <div id="memberships-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- New Plan Modal -->
+  <div class="modal-overlay" id="plan-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Create Membership Plan</h3>
+      <form id="create-plan-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="plan-name">Plan Name</label>
+          <input class="form-control" id="plan-name" name="name" type="text" placeholder="Monthly Full-Day" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="plan-type">Cycle</label>
+            <select class="form-control" id="plan-type" name="durationType">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="half_yearly">Half-Yearly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plan-days">Duration (Days)</label>
+            <input class="form-control" id="plan-days" name="durationDays" type="number" min="1" value="30" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="plan-price">Price (₹)</label>
+            <input class="form-control" id="plan-price" name="price" type="number" min="0" value="1500" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plan-timings">Access Timings</label>
+            <input class="form-control" id="plan-timings" name="accessTimings" type="text" value="06:00 AM - 11:00 PM">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="plan-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Membership Modal -->
+  <div class="modal-overlay" id="assign-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Assign Membership to Student</h3>
+      <form id="assign-membership-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="assign-student-id">Student</label>
+          <select class="form-control" id="assign-student-id" name="studentId" required></select>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="assign-plan-id">Membership Plan</label>
+          <select class="form-control" id="assign-plan-id" name="planId" required></select>
+          <span class="form-error"></span>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="assign-paid">Initial Payment (₹)</label>
+            <input class="form-control" id="assign-paid" name="amountPaid" type="number" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="assign-method">Method</label>
+            <select class="form-control" id="assign-method" name="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="assign-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Membership</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-memberships.js"></script>
+</body>
+</html>

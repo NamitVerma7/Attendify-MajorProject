@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees &amp; Payments — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Fees &amp; Payments">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Fee Details &amp; Payment Receipts</h2>
+            <p class="page-subtitle" id="stu-fee-due">Loading fee balance...</p>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-outline btn-sm" id="stu-fee-pdf-btn">
+              <i data-lucide="file-text"></i>
+              <span>Fee PDF</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="stu-fee-xlsx-btn">
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Excel</span>
+            </button>
+            <a href="/student/membership.html" class="btn btn-outline btn-sm">
+              <i data-lucide="id-card"></i>
+              <span>Membership Plan</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Active Plan</span>
+              <div class="kpi-value" id="stu-fee-plan" style="font-size: 1.25rem;">—</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="id-card"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Billed</span>
+              <div class="kpi-value" id="stu-fee-total">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="file-text"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Amount Paid</span>
+              <div class="kpi-value" id="stu-fee-paid">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Remaining Balance</span>
+              <div class="kpi-value" id="stu-fee-remaining">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="wallet"></i></div>
+          </div>
+        </section>
+
+        <section class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title">My Invoices</h3>
+          </div>
+          <div id="student-invoices-container"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Verified Payment History</h3>
+          </div>
+          <div id="student-payments-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-payments.js"></script>
+</body>
+</html>

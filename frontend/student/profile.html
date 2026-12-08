@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Profile">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Student Profile</h2>
+            <p class="page-subtitle">
+              Student Code: <strong id="profile-student-code">—</strong> · Branch: <strong id="profile-library-branch">—</strong>
+            </p>
+          </div>
+        </div>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Personal Details</h3>
+              <img id="profile-photo-preview" src="" alt="Profile photo" class="hidden" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-color);">
+            </div>
+            <form id="student-profile-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input class="form-control" id="prof-name" name="fullName" type="text" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email Address</label>
+                <input class="form-control" id="prof-email" name="email" type="email" disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Phone</label>
+                <input class="form-control" id="prof-phone" name="phone" type="tel" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-address">Address</label>
+                <input class="form-control" id="prof-address" name="address" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-photo">Update Profile Photo</label>
+                <input class="form-control" id="prof-photo" name="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp">
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Change Password</h3>
+            </div>
+            <form id="change-password-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="cur-password">Current Password</label>
+                <input class="form-control" id="cur-password" name="currentPassword" type="password" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-password">New Password</label>
+                <input class="form-control" id="new-password" name="newPassword" type="password" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm-new-password">Confirm New Password</label>
+                <input class="form-control" id="confirm-new-password" name="confirmNewPassword" type="password" required>
+                <span class="form-error"></span>
+              </div>
+              <button type="submit" class="btn btn-outline">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-profile.js"></script>
+</body>
+</html>

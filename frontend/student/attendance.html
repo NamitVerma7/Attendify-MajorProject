@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance History — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Attendance History">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>My Attendance &amp; Study Hours</h2>
+            <p class="page-subtitle">Personal check-in/check-out records and total accumulated study hours.</p>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-outline btn-sm" id="stu-att-pdf-btn">
+              <i data-lucide="file-text"></i>
+              <span>PDF</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="stu-att-xlsx-btn">
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Excel</span>
+            </button>
+            <a href="/student/scan-attendance.html" class="btn btn-primary btn-sm">
+              <i data-lucide="scan-line"></i>
+              <span>Scan QR</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Sessions</span>
+              <div class="kpi-value" id="stu-total-sessions">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="calendar-check"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Study Hours</span>
+              <div class="kpi-value" id="stu-total-hours">0.0 hrs</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="clock"></i></div>
+          </div>
+        </section>
+
+        <section class="card mb-2">
+          <form id="stu-att-filter-form" class="flex items-center gap-2" style="flex-wrap: wrap;">
+            <input class="form-control" id="stu-att-start" type="date" style="width: 180px;">
+            <input class="form-control" id="stu-att-end" type="date" style="width: 180px;">
+            <button type="submit" class="btn btn-outline btn-sm">Filter Dates</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div id="student-attendance-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-attendance.js"></script>
+</body>
+</html>

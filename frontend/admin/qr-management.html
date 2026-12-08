@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Management — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="QR Management">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header no-print">
+          <div>
+            <h2>QR Attendance Generator</h2>
+            <p class="page-subtitle">Choose between permanent printable room QR codes or 15-second rotating HMAC-secured codes.</p>
+          </div>
+          <a href="/admin/attendance.html" class="btn btn-outline btn-sm">
+            <i data-lucide="calendar-check"></i>
+            <span>Attendance Logs</span>
+          </a>
+        </div>
+
+        <!-- Two Large Selectable QR Mode Cards -->
+        <section class="qr-mode-grid no-print" role="tablist" aria-label="QR Code Mode">
+          <button type="button" class="qr-mode-card selected" id="mode-card-static" data-qr-mode="static" role="tab" aria-selected="true">
+            <div class="kpi-icon"><i data-lucide="qr-code"></i></div>
+            <div style="flex: 1;">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="card-title">Static Room QR</h3>
+                <span class="badge">Permanent</span>
+              </div>
+              <p class="text-secondary mt-1" style="font-size: 0.85rem;">
+                Generate a fixed room QR poster to download as PNG or print for desk &amp; entrance walls.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="qr-mode-card" id="mode-card-dynamic" data-qr-mode="dynamic" role="tab" aria-selected="false">
+            <div class="kpi-icon"><i data-lucide="refresh-cw"></i></div>
+            <div style="flex: 1;">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="card-title">Dynamic 15s QR</h3>
+                <span class="badge" id="dynamic-qr-status-badge">Idle</span>
+              </div>
+              <p class="text-secondary mt-1" style="font-size: 0.85rem;">
+                Auto-refreshes every 15 seconds with server-verified cryptographic tokens to prevent proxy sharing.
+              </p>
+            </div>
+          </button>
+        </section>
+
+        <!-- Static QR Workspace -->
+        <section id="panel-static-qr" class="card qr-printable-card">
+          <div class="card-header no-print flex-wrap">
+            <div>
+              <h3 class="card-title">Static QR Code Studio</h3>
+              <p class="text-xs text-secondary">Select a study room and generate a permanent QR code.</p>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <select class="form-control" id="static-room-select" style="width: 240px;"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="generate-static-btn">
+                <i data-lucide="qr-code"></i>
+                <span>Generate / Regenerate QR</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="static-qr-empty" class="qr-display-frame">
+            <div class="empty-state-icon"><i data-lucide="qr-code"></i></div>
+            <strong>Select a room to generate a Static QR</strong>
+            <p class="text-secondary" style="font-size: 0.86rem; max-width: 40ch;">
+              Regenerating a room's Static QR automatically invalidates older printed copies for that room.
+            </p>
+          </div>
+
+          <div id="static-qr-preview" class="qr-display-frame hidden">
+            <strong id="static-qr-title" style="font-size: 1.05rem;">Room QR</strong>
+            <span class="badge badge-success" id="static-qr-code-badge">QR-CODE</span>
+            <img id="static-qr-img" class="qr-image" src="" alt="Static Room QR Code">
+            <p class="text-secondary" style="font-size: 0.84rem;">Students can scan this code from the Attendify Student Portal.</p>
+            <code id="static-qr-token-preview" class="no-print" style="font-size: 0.72rem; word-break: break-all; color: var(--text-muted);"></code>
+            <div class="flex gap-1 no-print flex-wrap">
+              <a id="static-qr-download" class="btn btn-secondary btn-sm" href="#" download="room-qr.png">
+                <i data-lucide="download"></i>
+                <span>Download PNG</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="static-qr-print">
+                <i data-lucide="printer"></i>
+                <span>Print QR</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic QR Workspace -->
+        <section id="panel-dynamic-qr" class="card hidden no-print">
+          <div class="card-header flex-wrap">
+            <div>
+              <h3 class="card-title">Dynamic 15-Second QR Display</h3>
+              <p class="text-xs text-secondary">Display on an entrance tablet or monitor; tokens expire automatically on the server.</p>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <select class="form-control" id="dynamic-room-select" style="width: 240px;"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="start-dynamic-btn">
+                <i data-lucide="play"></i>
+                <span>Start Dynamic QR</span>
+              </button>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="stop-dynamic-btn">
+                <i data-lucide="square"></i>
+                <span>Stop QR</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dynamic-qr-empty" class="qr-display-frame">
+            <div class="empty-state-icon"><i data-lucide="refresh-cw"></i></div>
+            <strong>Ready for Live 15-Second Rotation</strong>
+            <p class="text-secondary" style="font-size: 0.86rem; max-width: 42ch;">
+              Select a room and click Start Dynamic QR. Previous tokens immediately expire on server time every 15 seconds.
+            </p>
+          </div>
+
+          <div id="dynamic-qr-preview" class="qr-display-frame hidden">
+            <div class="flex items-center gap-1">
+              <span class="status-dot pulse"></span>
+              <strong id="dynamic-qr-room" style="font-size: 1.05rem;">Room</strong>
+            </div>
+            <img id="dynamic-qr-img" class="qr-image" src="" alt="Dynamic 15s QR Code">
+            <div class="flex items-center justify-between" style="width: 100%; max-width: 280px;">
+              <span class="text-secondary" style="font-size: 0.86rem;">Next refresh in</span>
+              <strong id="dynamic-qr-countdown" style="font-size: 1.25rem; color: var(--color-forest);">15s</strong>
+            </div>
+            <div class="qr-countdown-bar">
+              <div class="qr-countdown-fill" id="dynamic-qr-fill" style="width: 100%;"></div>
+            </div>
+            <span class="text-secondary" id="dynamic-qr-expiry" style="font-size: 0.8rem;"></span>
+            <code id="dynamic-qr-token-preview" style="font-size: 0.72rem; word-break: break-all; color: var(--text-muted);"></code>
+          </div>
+        </section>
+
+        <!-- Static QR Registry -->
+        <section class="card mt-3 no-print">
+          <div class="card-header">
+            <h3 class="card-title">Static QR Registry</h3>
+          </div>
+          <div id="static-qr-history"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-qr.js"></script>
+</body>
+</html>

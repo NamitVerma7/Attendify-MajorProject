@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users &amp; Students — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Students &amp; Users">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Student Directory</h2>
+            <p class="page-subtitle">Approve pending registrations, add students, suspend accounts, or update profiles.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="open-add-student-btn">
+            <i data-lucide="user-plus"></i>
+            <span>Add Student</span>
+          </button>
+        </div>
+
+        <section class="card mb-2">
+          <div class="flex items-center justify-between gap-2" style="flex-wrap: wrap;">
+            <form id="student-search-form" class="flex gap-1" style="flex: 1; min-width: 240px;">
+              <input class="form-control" id="student-search-input" type="search" placeholder="Search by name, email, phone, or student code...">
+              <button type="submit" class="btn btn-outline btn-sm">Search</button>
+            </form>
+            <select class="form-control" id="student-status-filter" style="width: 190px;">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending Approval</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div id="students-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Student Modal -->
+  <div class="modal-overlay" id="add-student-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Add Student</h3>
+      <form id="add-student-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="add-stu-name">Full Name</label>
+          <input class="form-control" id="add-stu-name" name="fullName" type="text" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-stu-email">Email</label>
+          <input class="form-control" id="add-stu-email" name="email" type="email" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-stu-phone">Phone</label>
+          <input class="form-control" id="add-stu-phone" name="phone" type="tel" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-stu-address">Address</label>
+          <input class="form-control" id="add-stu-address" name="address" type="text">
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="add-stu-password">Temporary Password</label>
+            <input class="form-control" id="add-stu-password" name="password" type="password" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-stu-status">Initial Status</label>
+            <select class="form-control" id="add-stu-status" name="status">
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="add-student-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div class="modal-overlay" id="edit-student-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Edit Student</h3>
+      <form id="edit-student-form" class="mt-2" novalidate>
+        <input type="hidden" name="studentId">
+        <div class="form-group">
+          <label class="form-label" for="edit-stu-name">Full Name</label>
+          <input class="form-control" id="edit-stu-name" name="fullName" type="text" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-stu-phone">Phone</label>
+          <input class="form-control" id="edit-stu-phone" name="phone" type="tel" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-stu-address">Address</label>
+          <input class="form-control" id="edit-stu-address" name="address" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-stu-status">Account Status</label>
+          <select class="form-control" id="edit-stu-status" name="status">
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="suspended">Suspended</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="edit-student-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Student Profile Modal -->
+  <div class="modal-overlay" id="view-student-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Student Profile</h3>
+      <div id="view-student-profile-body" class="mt-2" style="font-size: 0.9rem;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-modal="view-student-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-users.js"></script>
+</body>
+</html>

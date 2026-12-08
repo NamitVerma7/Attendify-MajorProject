@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees &amp; Payments — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Fees &amp; Payments">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Fees, Invoices &amp; Revenue Analytics</h2>
+            <p class="page-subtitle">Record verified Cash/UPI payments, track pending dues, and send reminders.</p>
+          </div>
+          <div class="flex gap-1" style="flex-wrap: wrap;">
+            <select class="form-control" id="fees-range-filter" style="width: 155px;">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="this_month" selected>This Month</option>
+              <option value="last_month">Last Month</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="export-excel-btn">
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Export Excel</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="open-create-invoice-btn">
+              <i data-lucide="plus"></i>
+              <span>New Invoice</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Period Revenue</span>
+              <div class="kpi-value" id="fee-kpi-revenue">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="trending-up"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Collected</span>
+              <div class="kpi-value" id="fee-kpi-collected">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="wallet"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Pending Dues</span>
+              <div class="kpi-value" id="fee-kpi-pending">₹0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="clock"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Overdue Balance</span>
+              <div class="kpi-value" id="fee-kpi-overdue" style="font-size: 1.4rem;">₹0 (0)</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="alert-circle"></i></div>
+          </div>
+        </section>
+
+        <section class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Monthly Revenue (Last 6 Months)</h3>
+            </div>
+            <div style="height: 240px;">
+              <canvas id="monthly-revenue-chart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Collected vs Pending vs Overdue</h3>
+            </div>
+            <div style="height: 240px;">
+              <canvas id="paid-pending-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card mb-3">
+          <div class="card-header" style="flex-wrap: wrap;">
+            <div>
+              <h3 class="card-title">Invoices &amp; Pending Dues</h3>
+            </div>
+            <div class="flex items-center gap-1" style="flex-wrap: wrap;">
+              <label class="flex items-center gap-1" style="font-size: 0.82rem; margin-right: 0.5rem;">
+                <input type="checkbox" id="reminder-send-email">
+                <span>Also Email</span>
+              </label>
+              <select class="form-control" id="fees-invoice-status-filter" style="width: 150px;">
+                <option value="">All Invoices</option>
+                <option value="pending_all">All Pending</option>
+                <option value="overdue">Overdue</option>
+                <option value="paid">Paid</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="remind-selected-btn">Remind Selected</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="remind-all-pending-btn">Remind All Pending</button>
+            </div>
+          </div>
+          <div id="invoices-table-container"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Verified Payment History</h3>
+          </div>
+          <div id="payments-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Invoice Modal -->
+  <div class="modal-overlay" id="create-invoice-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Create Fee Invoice</h3>
+      <form id="create-invoice-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="inv-student-id">Student</label>
+          <select class="form-control" id="inv-student-id" name="studentId" required></select>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inv-title">Fee Title</label>
+          <input class="form-control" id="inv-title" name="title" type="text" placeholder="Locker Rental / Exam Batch Fee" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="inv-amount">Amount (₹)</label>
+            <input class="form-control" id="inv-amount" name="totalAmount" type="number" min="1" step="0.01" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inv-due">Due Date</label>
+            <input class="form-control" id="inv-due" name="dueDate" type="date" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="create-invoice-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Record Manual Payment Modal -->
+  <div class="modal-overlay" id="record-payment-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Record Verified Payment</h3>
+      <p class="text-secondary mt-1 mb-2" id="pay-modal-subtitle" style="font-size: 0.85rem;"></p>
+      <form id="record-payment-form" novalidate>
+        <input type="hidden" name="invoiceId">
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="pay-amount">Amount Received (₹)</label>
+            <input class="form-control" id="pay-amount" name="amount" type="number" min="1" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pay-method">Payment Method</label>
+            <select class="form-control" id="pay-method" name="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pay-ref">UPI / Transaction Reference (Optional)</label>
+          <input class="form-control" id="pay-ref" name="referenceNumber" type="text" placeholder="UTR / Ref ID">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pay-notes">Notes (Optional)</label>
+          <input class="form-control" id="pay-notes" name="notes" type="text">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="record-payment-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-fees.js"></script>
+</body>
+</html>

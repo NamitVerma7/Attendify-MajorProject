@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Attendance — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Scan Attendance">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>QR Attendance Scanner</h2>
+            <p class="page-subtitle">Scan Static Room QR or 15-second Dynamic QR codes to record check-in &amp; check-out.</p>
+          </div>
+          <span class="badge" id="scan-session-badge">Checking status...</span>
+        </div>
+
+        <section class="card mb-2">
+          <p class="text-secondary" id="scan-session-detail" style="font-size: 0.92rem;">Loading your active session...</p>
+        </section>
+
+        <section id="scan-result-card" class="card hidden mb-2" style="background-color: var(--color-success-bg); border-color: var(--color-success);"></section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Camera QR Scanner</h3>
+              <div class="flex gap-1">
+                <button type="button" class="btn btn-primary btn-sm" id="start-camera-btn">
+                  <i data-lucide="camera"></i>
+                  <span>Start Camera</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="stop-camera-btn">
+                  <i data-lucide="camera-off"></i>
+                  <span>Stop Camera</span>
+                </button>
+              </div>
+            </div>
+            <div id="qr-reader" style="width: 100%; min-height: 260px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background-color: var(--bg-main); overflow: hidden;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Manual QR Token / URL</h3>
+              <span class="badge">Fallback</span>
+            </div>
+            <p class="text-secondary mb-2" style="font-size: 0.88rem;">
+              If your device does not have a camera available, paste the scanned QR URL or token below.
+            </p>
+            <form id="manual-qr-form">
+              <div class="form-group">
+                <label class="form-label" for="manual-qr-input">QR Token or Scan URL</label>
+                <input class="form-control" id="manual-qr-input" type="text" placeholder="LD1.d.... or http://.../scan-attendance.html?qr=..." required>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="check-circle-2"></i>
+                <span>Verify &amp; Mark Attendance</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-scan.js"></script>
+</body>
+</html>

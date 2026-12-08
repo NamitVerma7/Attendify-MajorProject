@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Exports — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Reports &amp; Exports">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Library Reports &amp; Exports</h2>
+            <p class="page-subtitle">Generate Attendance, Fee Collection, Membership, Seat Occupancy, and Student Activity reports.</p>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-outline btn-sm" id="rep-download-pdf">
+              <i data-lucide="file-text"></i>
+              <span>Download PDF</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="rep-download-xlsx">
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Download Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="card mb-2">
+          <form id="rep-filter-form" class="flex items-center gap-2" style="flex-wrap: wrap;">
+            <select class="form-control" id="rep-type" style="width: 210px;">
+              <option value="attendance">Attendance Report</option>
+              <option value="fees">Fee &amp; Pending Dues</option>
+              <option value="memberships">Membership Report</option>
+              <option value="seats">Seat Occupancy</option>
+              <option value="activity">Student Activity</option>
+            </select>
+            <input class="form-control" id="rep-start" type="date" style="width: 165px;">
+            <input class="form-control" id="rep-end" type="date" style="width: 165px;">
+            <input class="form-control" id="rep-search" type="search" placeholder="Filter by student or code..." style="flex: 1; min-width: 180px;">
+            <button type="submit" class="btn btn-secondary btn-sm">Generate Preview</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="rep-preview-title">Report Preview</h3>
+          </div>
+          <div id="rep-preview-container"></div>
+        </section>
+
+        <section class="card mt-3">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">AI Attendance Insights</h3>
+              <p class="text-secondary" style="font-size: 0.82rem;">Identifies declining attendance, 30-day usage trends, and unusual session patterns.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="generate-insights-btn">
+              <i data-lucide="sparkles"></i>
+              <span>Generate Insights</span>
+            </button>
+          </div>
+          <div id="admin-ai-insights-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-reports.js"></script>
+</body>
+</html>

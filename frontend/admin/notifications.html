@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Notifications">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Announcements &amp; Student Alerts</h2>
+            <p class="page-subtitle">Send individual messages, group notices, or announcements to all active students.</p>
+          </div>
+        </div>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Compose Notification</h3>
+            </div>
+            <form id="send-announcement-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="notif-scope-select">Audience</label>
+                <select class="form-control" id="notif-scope-select" name="targetScope">
+                  <option value="all_students">All Active Students</option>
+                  <option value="group">Selected Group</option>
+                  <option value="individual">Individual Student</option>
+                </select>
+              </div>
+              <div class="form-group hidden" id="notif-recipients-group">
+                <label class="form-label" for="notif-recipients-select">Select Student(s)</label>
+                <select class="form-control" id="notif-recipients-select" multiple style="min-height: 110px;"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="notif-title">Title</label>
+                <input class="form-control" id="notif-title" name="title" type="text" placeholder="Holiday Schedule / Maintenance Notice" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="notif-message">Message</label>
+                <textarea class="form-control" id="notif-message" name="message" rows="4" placeholder="Write your announcement..." required></textarea>
+                <span class="form-error"></span>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Notification</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Sent Announcements</h3>
+            </div>
+            <div id="announcements-history-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-notifications.js"></script>
+</body>
+</html>

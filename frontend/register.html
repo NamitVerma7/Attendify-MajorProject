@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration — Attendify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <a href="/index.html" class="brand-mark" style="color: #F7F8F2;">
+        <span class="brand-icon" style="background-color: #52734D;"><i data-lucide="book-open-check"></i></span>
+        <span>Attendify</span>
+      </a>
+      <div>
+        <h2>Create your student study account.</h2>
+        <p>
+          Once registered, your library administrator reviews and activates your profile unless auto-approval is enabled for your branch.
+        </p>
+      </div>
+      <p style="font-size: 0.84rem;">Encrypted passwords · Membership tracking · Study goals</p>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card" style="max-width: 540px;">
+        <h1 style="font-size: 1.5rem;">Student Registration</h1>
+        <p class="text-secondary mt-1 mb-3" style="font-size: 0.9rem;">Enter your details to request library access.</p>
+
+        <div id="registration-status-banner" class="card hidden mb-2" style="background-color: var(--color-success-bg); border-color: var(--color-success); padding: 1rem;"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-join-code">Admin Joining Code</label>
+            <div class="flex gap-1">
+              <input class="form-control" id="reg-join-code" name="joinCode" type="text" placeholder="LIB-8FJ29KX4" style="text-transform: uppercase;" required>
+              <button type="button" class="btn btn-outline btn-sm" id="verify-join-code-btn">Verify</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div id="join-code-verified-box" class="card hidden mb-2" style="padding: 0.85rem; background-color: var(--bg-subtle);"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input class="form-control" id="reg-name" name="fullName" type="text" placeholder="Aarav Sharma" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="grid-2" style="gap: 0.85rem;">
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email</label>
+              <input class="form-control" id="reg-email" name="email" type="email" placeholder="aarav@example.com" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone</label>
+              <input class="form-control" id="reg-phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-address">Address</label>
+            <input class="form-control" id="reg-address" name="address" type="text" placeholder="Street, City, Postal Code" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="grid-2" style="gap: 0.85rem;">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password</label>
+              <input class="form-control" id="reg-password" name="password" type="password" placeholder="Min. 8 characters" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">Confirm Password</label>
+              <input class="form-control" id="reg-confirm" name="confirmPassword" type="password" placeholder="Repeat password" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-photo">Profile Photo (Optional)</label>
+            <input class="form-control" id="reg-photo" name="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp">
+            <span class="form-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i data-lucide="user-plus"></i>
+            <span>Submit Registration</span>
+          </button>
+        </form>
+
+        <p class="text-secondary mt-3" style="font-size: 0.88rem; text-align: center;">
+          Already have an account? <a href="/login.html" style="font-weight: 600;">Sign in</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/pages/auth-pages.js"></script>
+</body>
+</html>

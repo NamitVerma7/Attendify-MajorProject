@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Rooms Management">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Study Rooms &amp; Zones</h2>
+            <p class="page-subtitle">Define quiet study halls, reading zones, and room capacities.</p>
+          </div>
+          <div class="flex gap-1">
+            <a href="/admin/qr-management.html" class="btn btn-outline btn-sm">
+              <i data-lucide="qr-code"></i>
+              <span>QR Center</span>
+            </a>
+            <button type="button" class="btn btn-primary btn-sm" id="open-room-modal-btn">
+              <i data-lucide="plus"></i>
+              <span>Add Room</span>
+            </button>
+          </div>
+        </div>
+        <section class="card">
+          <div id="rooms-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="room-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Add Study Room</h3>
+      <form id="create-room-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="room-name">Room Name</label>
+          <input class="form-control" id="room-name" name="name" type="text" placeholder="Silent Reading Hall A" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="room-code">Room Code</label>
+            <input class="form-control" id="room-code" name="code" type="text" placeholder="HALL-A" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="room-capacity">Capacity</label>
+            <input class="form-control" id="room-capacity" name="capacity" type="number" min="1" value="40" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="room-floor">Floor / Wing</label>
+          <input class="form-control" id="room-floor" name="floor" type="text" value="Ground Floor">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="room-desc">Description</label>
+          <input class="form-control" id="room-desc" name="description" type="text" placeholder="Optional details">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="room-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-rooms.js"></script>
+</body>
+</html>

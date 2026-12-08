@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Attendify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <a href="/index.html" class="brand-mark" style="color: #F7F8F2;">
+        <span class="brand-icon" style="background-color: #52734D;"><i data-lucide="book-open-check"></i></span>
+        <span>Attendify</span>
+      </a>
+      <div>
+        <h2>Welcome back to your quiet workspace.</h2>
+        <p>
+          Sign in as a student to scan attendance and review study progress, or as an administrator to manage seats, memberships, and revenue.
+        </p>
+      </div>
+      <p style="font-size: 0.84rem;">Library-isolated · Role-based access · Real-time QR verification</p>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <h1 style="font-size: 1.5rem;">Sign In</h1>
+        <p class="text-secondary mt-1 mb-2" style="font-size: 0.9rem;">Select your portal role and enter your credentials.</p>
+
+        <div class="flex gap-1 mb-3" role="group" aria-label="Portal role selector">
+          <button type="button" class="btn btn-secondary btn-sm" data-login-role="student" style="flex: 1;">Student</button>
+          <button type="button" class="btn btn-outline btn-sm" data-login-role="library_admin" style="flex: 1;">Library Admin</button>
+          <button type="button" class="btn btn-outline btn-sm" data-login-role="super_admin" style="flex: 1;">Super Admin</button>
+        </div>
+
+        <form id="login-form" novalidate>
+          <input type="hidden" name="role" value="student">
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input class="form-control" id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="flex items-center justify-between">
+              <label class="form-label" for="login-password">Password</label>
+              <button type="button" class="btn-ghost" id="forgot-password-btn" style="font-size: 0.8rem; font-weight: 600; color: var(--color-primary);">
+                Forgot password?
+              </button>
+            </div>
+            <input class="form-control" id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <span class="form-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i data-lucide="log-in"></i>
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <p class="text-secondary mt-3" style="font-size: 0.88rem; text-align: center;">
+          New student? <a href="/register.html" style="font-weight: 600;">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="forgot-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+      <h3 class="card-title" id="forgot-modal-title">Reset Password</h3>
+      <p class="text-secondary mt-1 mb-2" style="font-size: 0.88rem;">
+        Enter your registered email address to receive a password reset link.
+      </p>
+      <form id="forgot-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Email Address</label>
+          <input class="form-control" id="forgot-email" name="email" type="email" placeholder="you@example.com" required>
+          <span class="form-error"></span>
+        </div>
+        <div id="forgot-dev-link-box" class="card hidden mb-2" style="padding: 0.75rem; background-color: var(--bg-subtle);"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="forgot-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/pages/auth-pages.js"></script>
+</body>
+</html>

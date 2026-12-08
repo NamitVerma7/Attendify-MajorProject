@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Console — Attendify Super Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="super-admin" data-page-title="Platform Console">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Multi-Library Platform Administration</h2>
+            <p class="page-subtitle">Create library branches, manage library administrators, and audit platform activity.</p>
+          </div>
+          <div class="flex gap-1" style="flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="open-admin-modal-btn">
+              <i data-lucide="user-plus"></i>
+              <span>Add Library Admin</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="open-library-modal-btn">
+              <i data-lucide="building-2"></i>
+              <span>Add Library</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Libraries</span>
+              <div class="kpi-value" id="stat-total-libraries">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="building-2"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Active Libraries</span>
+              <div class="kpi-value" id="stat-active-libraries">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Library Admins</span>
+              <div class="kpi-value" id="stat-total-admins">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="shield"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Platform Students</span>
+              <div class="kpi-value" id="stat-total-students">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="users"></i></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Libraries</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Library</th>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="libraries-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Library Administrators</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Library</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admins-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card mt-3">
+          <div class="card-header">
+            <h3 class="card-title">Recent Audit Logs</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Actor</th>
+                  <th>Target</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Library Modal -->
+  <div class="modal-overlay" id="library-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Create Library Branch</h3>
+      <form id="create-library-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="lib-name">Library Name</label>
+          <input class="form-control" id="lib-name" name="name" type="text" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="grid-2" style="gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="lib-code">Code</label>
+            <input class="form-control" id="lib-code" name="code" type="text" placeholder="LEAF-NORTH" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lib-city">City</label>
+            <input class="form-control" id="lib-city" name="city" type="text">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lib-address">Address</label>
+          <input class="form-control" id="lib-address" name="address" type="text" required>
+          <span class="form-error"></span>
+        </div>
+        <label class="flex items-center gap-1" style="font-size: 0.88rem;">
+          <input type="checkbox" name="autoApproveStudents">
+          <span>Auto-approve student registrations</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="library-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Library Admin Modal -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Create Library Administrator</h3>
+      <form id="create-admin-form" class="mt-2" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adm-library">Assign Library</label>
+          <select class="form-control" id="adm-library" name="libraryId" required></select>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-name">Full Name</label>
+          <input class="form-control" id="adm-name" name="fullName" type="text" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-email">Email</label>
+          <input class="form-control" id="adm-email" name="email" type="email" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-phone">Phone</label>
+          <input class="form-control" id="adm-phone" name="phone" type="tel" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-password">Temporary Password</label>
+          <input class="form-control" id="adm-password" name="password" type="password" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="admin-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/super-admin.js"></script>
+</body>
+</html>
+

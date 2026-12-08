@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Attendify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="student-hero-card">
+          <div class="student-profile-header">
+            <div class="student-avatar-lg" id="student-hero-avatar">ST</div>
+            <div>
+              <h2 id="student-welcome-heading" style="font-size: var(--text-page);">Welcome back</h2>
+              <p class="text-secondary" id="student-current-date" style="font-size: 0.88rem; margin-top: 0.15rem;"></p>
+              <p class="text-xs text-secondary" id="student-assigned-admin-info" style="margin-top: 0.2rem;"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="badge" id="student-membership-badge">Membership: Checking...</span>
+            <span class="badge" id="student-seat-badge">Seat: —</span>
+            <span class="badge" id="student-today-badge">Today: —</span>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-grid" aria-label="Quick actions">
+          <a href="/student/scan-attendance.html" class="quick-action-tile">
+            <span class="quick-action-icon"><i data-lucide="scan-line"></i></span>
+            <span>Scan QR</span>
+          </a>
+          <a href="/student/attendance.html" class="quick-action-tile">
+            <span class="quick-action-icon"><i data-lucide="calendar-days"></i></span>
+            <span>View Attendance</span>
+          </a>
+          <a href="/student/payments.html" class="quick-action-tile">
+            <span class="quick-action-icon"><i data-lucide="receipt"></i></span>
+            <span>Pay Fees</span>
+          </a>
+          <a href="/student/todo.html" class="quick-action-tile">
+            <span class="quick-action-icon"><i data-lucide="check-square"></i></span>
+            <span>Add Task</span>
+          </a>
+        </section>
+
+        <!-- 4 Core Statistics Cards -->
+        <section class="kpi-grid" aria-label="Student statistics">
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Monthly Attendance</span>
+              <div class="kpi-value" id="student-month-percent">0%</div>
+              <span class="kpi-trend" id="student-month-days">0 days present</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="calendar-check"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Study Hours</span>
+              <div class="kpi-value" id="student-total-hours">0.0 hrs</div>
+              <span class="kpi-trend neutral" id="student-month-hours">0.0 hrs this month</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="clock"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Remaining Fees</span>
+              <div class="kpi-value" id="student-remaining-fee">₹0</div>
+              <span class="kpi-trend neutral" id="student-next-due">No pending dues</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="wallet"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Pending Tasks</span>
+              <div class="kpi-value" id="student-pending-tasks">0</div>
+              <span class="kpi-trend" id="student-task-completion">0% completed</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="list-todo"></i></div>
+          </article>
+        </section>
+
+        <!-- Attendance Calendar & Productivity Section -->
+        <section class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Attendance Calendar</h3>
+                <span class="text-xs text-secondary" id="student-calendar-month-label">Current Month</span>
+              </div>
+              <a href="/student/attendance.html" class="btn btn-ghost btn-sm">History</a>
+            </div>
+            <div id="student-attendance-calendar"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Study Productivity</h3>
+                <span class="text-xs text-secondary">Daily tasks, weekly &amp; monthly study goals</span>
+              </div>
+              <a href="/student/goals.html" class="btn btn-ghost btn-sm">Goals</a>
+            </div>
+            <div id="student-productivity-goals" class="mb-2"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0.9rem 0;">
+            <div class="flex items-center justify-between mb-1">
+              <strong style="font-size: 0.86rem;">Daily Tasks</strong>
+              <a href="/student/todo.html" class="text-xs" style="font-weight: 600;">Manage All</a>
+            </div>
+            <div id="student-daily-tasks"></div>
+          </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="grid-3 mb-3">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Last Attendance</h3>
+              <a href="/student/attendance.html" class="btn btn-ghost btn-sm">All</a>
+            </div>
+            <div id="student-last-attendance"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Payments</h3>
+              <a href="/student/payments.html" class="btn btn-ghost btn-sm">Receipts</a>
+            </div>
+            <div id="student-recent-payments"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Notifications</h3>
+              <a href="/student/notifications.html" class="btn btn-ghost btn-sm">Inbox</a>
+            </div>
+            <div id="student-recent-notifications"></div>
+          </div>
+        </section>
+
+        <!-- Study AI Assistant -->
+        <section class="card">
+          <div class="card-header flex-wrap">
+            <div>
+              <h3 class="card-title">Study AI Assistant</h3>
+              <p class="text-xs text-secondary">Ask questions using your live attendance, fees, seat, and task data.</p>
+            </div>
+            <span class="badge" id="student-ai-mode-badge">Ready</span>
+          </div>
+          <div class="flex gap-1 mb-2 flex-wrap">
+            <button type="button" class="btn btn-outline btn-sm" data-ai-prompt="How many days did I attend this month?">Days attended</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ai-prompt="What are my pending fees?">Pending fees</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ai-prompt="How many study hours did I complete?">Study hours</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ai-prompt="What tasks are remaining?">Remaining tasks</button>
+          </div>
+          <form id="student-ai-form" class="flex gap-1 flex-wrap">
+            <input class="form-control" id="student-ai-input" type="text" placeholder="Ask about your attendance, fees, seat, or tasks..." style="flex: 1; min-width: 220px;" required>
+            <button type="submit" class="btn btn-primary btn-sm">Ask Assistant</button>
+          </form>
+          <div id="student-ai-response" class="card hidden mt-2" style="background-color: var(--bg-subtle); padding: 1rem;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Goals — Attendify Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="student" data-page-title="Study Goals">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Daily, Weekly &amp; Monthly Study Goals</h2>
+            <p class="page-subtitle">Automatically synced with your verified library attendance hours.</p>
+          </div>
+          <div class="user-pill">
+            <span class="text-secondary" style="font-size: 0.84rem;">Total Attendance Study Time:</span>
+            <strong id="goals-total-hours">0 hrs</strong>
+          </div>
+        </div>
+
+        <section class="grid-2" style="grid-template-columns: 0.9fr 1.1fr;">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Set Study Goal</h3></div>
+            <form id="create-goal-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="goal-title">Goal Title</label>
+                <input class="form-control" id="goal-title" name="title" type="text" placeholder="Complete 40 hrs exam prep" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="grid-2" style="gap: 0.75rem;">
+                <div class="form-group">
+                  <label class="form-label" for="goal-period">Period</label>
+                  <select class="form-control" id="goal-period" name="periodType">
+                    <option value="daily">Daily</option>
+                    <option value="weekly" selected>Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="goal-hours">Target Hours</label>
+                  <input class="form-control" id="goal-hours" name="targetHours" type="number" step="0.5" min="0.5" value="25" required>
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <label class="flex items-center gap-1 mb-2" style="font-size: 0.88rem;">
+                <input type="checkbox" name="syncWithAttendance" checked>
+                <span>Auto-sync progress with library attendance hours</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Create Goal</button>
+            </form>
+          </div>
+
+          <div>
+            <div id="goals-list-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/student-goals.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Logs — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Attendance Logs">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Attendance &amp; Live Check-In Monitor</h2>
+            <p class="page-subtitle">Track active study sessions, study duration, and audited manual check-outs.</p>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-outline btn-sm" id="att-refresh-btn">
+              <i data-lucide="refresh-cw"></i>
+              <span>Refresh</span>
+            </button>
+            <a href="/admin/qr-management.html" class="btn btn-primary btn-sm">
+              <i data-lucide="qr-code"></i>
+              <span>Open QR Center</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Currently Checked-In</span>
+              <div class="kpi-value" id="att-checked-in-now">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="user-check"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <span class="kpi-label">Today's Total Sessions</span>
+              <div class="kpi-value" id="att-today-total">0</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="calendar-check"></i></div>
+          </div>
+        </section>
+
+        <section class="card mb-2">
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <input class="form-control" id="att-date-filter" type="date" style="width: 180px;">
+            <select class="form-control" id="att-room-filter" style="width: 200px;">
+              <option value="">All Rooms</option>
+            </select>
+            <select class="form-control" id="att-status-filter" style="width: 180px;">
+              <option value="">All Statuses</option>
+              <option value="checked_in">Checked In</option>
+              <option value="checked_out">Checked Out</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div id="attendance-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="correct-checkout-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Manual Check-Out Correction</h3>
+      <p class="text-secondary mt-1 mb-2" style="font-size: 0.86rem;">
+        Recorded in the permanent audit log for forgotten check-outs.
+      </p>
+      <form id="correct-checkout-form" novalidate>
+        <input type="hidden" name="attendanceId">
+        <div class="form-group">
+          <label class="form-label" for="corr-reason">Audit Reason</label>
+          <input class="form-control" id="corr-reason" name="reason" type="text" placeholder="Student forgot to scan out before closing" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="correct-checkout-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Check-Out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-attendance.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendify — Smart Library &amp; Study Room Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <header class="public-header">
+    <nav class="public-nav">
+      <a href="/index.html" class="brand-mark">
+        <span class="brand-icon"><i data-lucide="book-open-check"></i></span>
+        <span>Attendify</span>
+      </a>
+      <div class="public-nav-links">
+        <a href="#features">Platform</a>
+        <a href="/admin/dashboard.html">Admin Portal</a>
+        <a href="/student/dashboard.html">Student Portal</a>
+      </div>
+      <div class="flex items-center gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div>
+        <span class="badge">Smart Library &amp; Study Room SaaS</span>
+        <h1 class="hero-title">Calm, structured operations for modern study rooms and libraries.</h1>
+        <p class="hero-copy">
+          Automate check-ins with Static and 15-second Dynamic QR codes, manage memberships and fees with PDF receipts, allocate study seats visually, and empower students with personal study goals.
+        </p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="/login.html" class="btn btn-primary">
+            <i data-lucide="log-in"></i>
+            <span>Open Portal Login</span>
+          </a>
+          <a href="/register.html" class="btn btn-secondary">
+            <i data-lucide="user-plus"></i>
+            <span>Student Registration</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-2 mt-3 flex-wrap">
+          <span class="badge" id="landing-api-badge">Checking API...</span>
+          <span class="text-secondary" id="landing-db-status" style="font-size: 0.85rem;">Verifying backend health...</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 1.75rem;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Live Seat Allocation &amp; Attendance</h2>
+            <p class="text-secondary" style="font-size: 0.84rem;">Visual room occupancy &amp; QR verification</p>
+          </div>
+          <span class="badge badge-success">Multi-Branch</span>
+        </div>
+        <div class="seat-grid-preview mb-2" aria-label="Sample seat status legend">
+          <div class="seat-tile seat-available" title="Available">A-01</div>
+          <div class="seat-tile seat-occupied" title="Occupied">A-02</div>
+          <div class="seat-tile seat-occupied" title="Occupied">A-03</div>
+          <div class="seat-tile seat-reserved" title="Reserved">A-04</div>
+          <div class="seat-tile seat-available" title="Available">A-05</div>
+          <div class="seat-tile seat-maintenance" title="Maintenance">A-06</div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 flex-wrap" style="font-size: 0.8rem;">
+          <span class="badge badge-success">Available</span>
+          <span class="badge">Occupied</span>
+          <span class="badge">Reserved</span>
+          <span class="badge">Maintenance</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-container">
+      <div class="grid-3">
+        <article class="card card-hover">
+          <div class="kpi-icon mb-2"><i data-lucide="qr-code"></i></div>
+          <h3 class="card-title">Static &amp; 15s Dynamic QR</h3>
+          <p class="text-secondary mt-1" style="font-size: 0.9rem;">
+            Cryptographically signed rotating tokens every 15 seconds prevent proxy attendance while static room codes stay printable.
+          </p>
+        </article>
+        <article class="card card-hover">
+          <div class="kpi-icon mb-2"><i data-lucide="wallet"></i></div>
+          <h3 class="card-title">Fees, Plans &amp; Receipts</h3>
+          <p class="text-secondary mt-1" style="font-size: 0.9rem;">
+            Track Cash &amp; UPI payments, overdue balances, automated due reminders, and downloadable PDF &amp; Excel reports.
+          </p>
+        </article>
+        <article class="card card-hover">
+          <div class="kpi-icon mb-2"><i data-lucide="target"></i></div>
+          <h3 class="card-title">Student Productivity Hub</h3>
+          <p class="text-secondary mt-1" style="font-size: 0.9rem;">
+            Attendance calendar, seat assignment view, personal to-do lists, study goal tracking, and Study AI Assistant.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Attendify Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body data-portal="admin" data-page-title="Overview">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Library Overview</h2>
+            <p class="page-subtitle" id="phase1-system-status">Loading branch analytics...</p>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap">
+            <select class="form-control" id="dash-range-filter" style="width: 155px;" aria-label="Date range filter">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="this_month" selected>This Month</option>
+              <option value="last_month">Last Month</option>
+              <option value="custom">Custom Range</option>
+            </select>
+            <div id="dash-custom-dates" class="flex items-center gap-1 hidden">
+              <input class="form-control" id="dash-custom-start" type="date" style="width: 145px;">
+              <input class="form-control" id="dash-custom-end" type="date" style="width: 145px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="dash-apply-custom">Apply</button>
+            </div>
+            <a href="/admin/qr-management.html" class="btn btn-primary btn-sm">
+              <i data-lucide="qr-code"></i>
+              <span>Launch QR</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6 Modern Statistic Cards -->
+        <section class="kpi-grid" aria-label="Key metrics">
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Total Students</span>
+              <div class="kpi-value" id="kpi-total-students">0</div>
+              <span class="kpi-trend neutral" id="trend-total-students">Registered accounts</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="users"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Active Members</span>
+              <div class="kpi-value" id="kpi-active-students">0</div>
+              <span class="kpi-trend" id="trend-active-rate">0% active</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="user-check"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Today's Attendance</span>
+              <div class="kpi-value" id="kpi-today-attendance">0</div>
+              <span class="kpi-trend" id="trend-today-attendance">Check-ins today</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="calendar-check"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Currently Inside</span>
+              <div class="kpi-value" id="kpi-checked-in-now">0</div>
+              <span class="kpi-trend" id="trend-currently-inside">Active study sessions</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="scan-line"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Pending Fees</span>
+              <div class="kpi-value" id="kpi-pending-fees">₹0</div>
+              <span class="kpi-trend warning" id="trend-expired-memberships">0 expired plans</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="wallet"></i></div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <span class="kpi-label">Monthly Revenue</span>
+              <div class="kpi-value" id="kpi-monthly-revenue">₹0</div>
+              <span class="kpi-trend" id="trend-monthly-revenue">Verified collections</span>
+            </div>
+            <div class="kpi-icon"><i data-lucide="trending-up"></i></div>
+          </article>
+        </section>
+
+        <!-- Admin Joining Code & Student Registration QR -->
+        <section class="card mb-3">
+          <div class="card-header flex-wrap">
+            <div>
+              <h3 class="card-title">Student Registration Joining Code</h3>
+              <p class="text-xs text-secondary">Share this code or QR with students so they register directly under your library account.</p>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="badge badge-success" id="admin-join-code-badge" style="font-size: 0.92rem; padding: 0.35rem 0.85rem;">Loading...</span>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-join-code-btn">
+                <i data-lucide="copy"></i>
+                <span>Copy Code</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="generate-reg-qr-btn">
+                <i data-lucide="qr-code"></i>
+                <span>Registration QR</span>
+              </button>
+            </div>
+          </div>
+          <div id="admin-reg-qr-box" class="hidden flex items-center gap-3 flex-wrap" style="padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+            <img id="admin-reg-qr-img" src="" alt="Student Registration QR Code" style="width: 140px; height: 140px; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.35rem; background: #FFFFFF;">
+            <div>
+              <strong id="admin-reg-qr-label">Scan to Register</strong>
+              <p class="text-xs text-secondary mt-1" id="admin-reg-qr-url" style="word-break: break-all;"></p>
+              <a id="admin-reg-qr-download" href="#" download="student-registration-qr.png" class="btn btn-secondary btn-sm mt-2">
+                <i data-lucide="download"></i>
+                <span>Download QR PNG</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="grid-2 mb-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Daily Attendance Trend</h3>
+                <span class="text-xs text-secondary">Check-ins over the last 14 days</span>
+              </div>
+            </div>
+            <div style="height: 235px;"><canvas id="chart-daily-attendance"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Revenue</h3>
+                <span class="text-xs text-secondary">Verified payments (last 6 months)</span>
+              </div>
+              <a href="/admin/fees.html" class="btn btn-ghost btn-sm">Fee Details</a>
+            </div>
+            <div style="height: 235px;"><canvas id="chart-monthly-revenue"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Fee Collection Statistics</h3>
+                <span class="text-xs text-secondary">Collected vs Pending vs Overdue balances</span>
+              </div>
+            </div>
+            <div style="height: 235px;"><canvas id="chart-paid-pending"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Attendance Distribution by Hour</h3>
+                <span class="text-xs text-secondary">Peak study hall arrival times</span>
+              </div>
+            </div>
+            <div style="height: 235px;"><canvas id="chart-peak-hours"></canvas></div>
+          </div>
+        </section>
+
+        <!-- My Students Section -->
+        <section class="card mb-3">
+          <div class="card-header flex-wrap">
+            <div>
+              <h3 class="card-title">My Students</h3>
+              <span class="text-xs text-secondary">Students registered directly under your admin account</span>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <input class="form-control" id="my-students-search" type="search" placeholder="Search name, email, phone..." style="width: 210px;">
+              <select class="form-control" id="my-students-status" style="width: 150px;">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="suspended">Suspended</option>
+              </select>
+              <a href="/admin/users.html" class="btn btn-outline btn-sm">Manage All</a>
+            </div>
+          </div>
+          <div id="my-students-table-container"></div>
+        </section>
+
+        <!-- Recent Student Activity Table with Search, Filter, Sort, Pagination -->
+        <section class="card mb-3">
+          <div class="card-header flex-wrap">
+            <div>
+              <h3 class="card-title">Recent Student Activity</h3>
+              <span class="text-xs text-secondary">Click column headers to sort</span>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <input class="form-control" id="dash-activity-search" type="search" placeholder="Search name or ID..." style="width: 210px;">
+              <select class="form-control" id="dash-activity-status" style="width: 150px;">
+                <option value="">All Statuses</option>
+                <option value="checked_in">Inside Now</option>
+                <option value="checked_out">Checked Out</option>
+              </select>
+              <a href="/admin/attendance.html" class="btn btn-outline btn-sm">Full Log</a>
+            </div>
+          </div>
+
+          <div id="dash-activity-table-container"></div>
+          <div class="table-pagination" id="dash-activity-pagination"></div>
+        </section>
+
+        <section class="grid-3">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Recent Registrations</h3><a href="/admin/users.html" class="btn btn-ghost btn-sm">View</a></div>
+            <div id="recent-registrations-container"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Recent Payments</h3><a href="/admin/fees.html" class="btn btn-ghost btn-sm">View</a></div>
+            <div id="recent-payments-container"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Expiring Memberships</h3><a href="/admin/memberships.html" class="btn btn-ghost btn-sm">View</a></div>
+            <div id="expiring-memberships-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Student Profile Modal -->
+  <div class="modal-overlay" id="dash-student-profile-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h3 class="card-title">Student Profile</h3>
+      <div id="dash-student-profile-body" class="mt-2" style="font-size: 0.9rem;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="close-dash-student-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/pages/admin-dashboard.js"></script>
+</body>
+</html>
